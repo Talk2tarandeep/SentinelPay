@@ -364,4 +364,3 @@ Environment variables in `backend/.env` (see `.env.example`):
 
 **Backend** — Python, FastAPI, scikit-learn, SQLite, httpx, WebSockets, pytest
 **Frontend** — React 18, Vite, Tailwind CSS v4, React Router, react-force-graph-2d, lucide-react
-# SentinelPay

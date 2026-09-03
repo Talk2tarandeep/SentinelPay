@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   SentinelPay design tokens.
+
+   Dark-only security-console palette. The data colors are NOT chosen by taste —
+   they come from a validated palette and were checked with the dataviz
+   validator against this app's actual chart surface (#12171d):
+
+     • categorical pair  blue #3987e5 / red #d03b3b .... ALL CHECKS PASS
+     • sequential blue ramp (hour histogram) .......... ALL CHECKS PASS
+     • risk traffic-light trio (green/amber/red) ...... status palette, NOT
+       categorical: red vs green is unavoidably close under deuteranopia
+       (ΔE 4.1), so risk level is never encoded by color alone — every badge,
+       legend entry and chart segment carries an icon + a text label.
+--------------------------------------------------------------------------- */
+@theme {
+  /* surfaces */
+  --color-plane: #0b0e12;
+  --color-surface: #12171d;
+  --color-surface-2: #171e26;
+  --color-surface-3: #1c242e;
+  --color-line: #232c37;
+
+  /* ink */
+  --color-ink: #e8edf4;
+  --color-ink-2: #9aa6b8;
+  --color-ink-3: #6b7889;
+
+  /* brand chrome (never used to encode data) */
+  --color-brand: #14b8a6;
+
+  /* status — risk bands (always paired with icon + label) */
+  --color-risk-low: #0ca30c;
+  --color-risk-med: #fab219;
+  --color-risk-high: #d03b3b;
+
+  /* categorical series */
+  --color-series-1: #3987e5;
+  --color-series-2: #d03b3b;
+  /* slot 3, for the precision/recall curve — validated against #12171d
+     alongside series-1: worst CVD ΔE 26.8, normal-vision ΔE 31.8 */
+  --color-series-3: #d95926;
+
+  /* sequential blue ramp */
+  --color-seq-1: #86b6ef;
+  --color-seq-2: #3987e5;
+  --color-seq-3: #256abf;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-plane);
+}
+
+body {
+  margin: 0;
+  background: var(--color-plane);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeric columns must align vertically; hero figures use proportional. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-plane);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3541;
+}
+
+@keyframes sp-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-in {
+  animation: sp-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sp-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(208 59 59 / 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgb(208 59 59 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(208 59 59 / 0);
+  }
+}
+.animate-pulse-ring {
+  animation: sp-pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes sp-fade-row {
+  from {
+    background-color: rgb(57 135 229 / 0.14);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.animate-fade-row {
+  animation: sp-fade-row 2.4s ease-out;
+}
